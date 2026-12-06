@@ -1,91 +1,40 @@
-# MariaDB Setup and Configuration Guide for Windows
+# Dockerized Student Registration App
 
-This guide explains how to set up MariaDB, create a database, and Create Database User
+A full-stack student registration application built using React.js, Spring Boot, MariaDB, and Docker.
 
-## 1. Installing MariaDB
+## Technologies Used
 
-Installing MariaDB on Ubntu
+- Frontend: React.js
+- Backend: Spring Boot
+- Database: MariaDB
+- Containerization: Docker
+- Version Control: Git and GitHub
 
-```shell
-apt update && apt install mariadb-server -y
-```
+## Project Architecture
 
-## 2. Securing MariaDB
+- React frontend runs using Nginx.
+- Spring Boot backend provides REST APIs.
+- MariaDB stores student registration data.
+- Docker containers communicate through a custom Docker network.
 
-Open the Command Prompt as Administrator and run the following command to secure your installation:
+## API Endpoints
 
-```shell
+- GET /api/users
+- POST /api/register
+- DELETE /api/users/{id}
+- GET /api/health
 
-mysql_secure_installation
-```
+## Docker Images
 
-Follow the prompts to:
-Set a root password.
-Remove insecure default users and test databases.
-Disable remote root login.
+- student-frontend
+- student-backend
+- my-mariadb
 
-## 3. Setting Up the Database
+## Project Structure
 
-Open terminal and login to MariaDB:
+- backend/ - Spring Boot application and Dockerfile
+- frontend/ - React application and Dockerfile
 
-```bash
+## Author
 
-mysql -u root -p
-```
----
-
-# if you are using RDS database 
-install client to connect database to server 
-```
-sudo apt update
-sudo apt install mysql-client
-```
-```
-mysql -h <endpoint> -u <username> -p
-```
-
-
-Enter the root password when prompted.
-
-Create a new database and user:
-
-```sql
-CREATE DATABASE student_db;
-GRANT ALL PRIVILEGES ON springbackend.* TO 'username'@'localhost' IDENTIFIED BY 'your_password';
-```
-## in this case if Password Redhat123 and used ec2 instance DB 
-```
-CREATE DATABASE student_db;
-```
-```
-use student_db;
-```
-```
-GRANT ALL PRIVILEGES ON springbackend.* TO 'root'@'localhost' IDENTIFIED BY 'Redhat123';
-```
-
-## if DB-instance were used then use this queary
-```sql
-CREATE DATABASE student_db;
-GRANT ALL PRIVILEGES ON springbackend.* TO 'admin'@'localhost' IDENTIFIED BY 'Redhat123';
-```
-
-
-
-Replace username and your_password with your desired username and password.
-
-Exit MariaDB:
-
-```sql
-
-EXIT;
-```
-
-## 4. You will need Database Credentials to Connect Backend with Database
-1. DB_HOST
-2. DB_USER
-3. DB_PASS
-4. DB_PORT
-5. DB_NAME
-
-CHANGES DONE BY DEV
+Akanksha Vyawahare
