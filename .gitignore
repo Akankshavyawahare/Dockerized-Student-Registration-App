@@ -1,0 +1,13 @@
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.log
+.aws/
+.DS_Store
+Thumbs.db
